@@ -57,6 +57,15 @@ export default function SiteStructuredData() {
         : undefined,
       jobTitle: siteConfig.profile.role,
       knowsAbout: siteConfig.profile.knowsAbout,
+      // Only certifications already held; one in progress is not a credential yet.
+      hasCredential: siteConfig.profile.credentials
+        .filter((credential) => !credential.inProgress)
+        .map((credential) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: credential.fullName,
+          credentialCategory: 'certification',
+          recognizedBy: { '@type': 'Organization', name: credential.issuer },
+        })),
       homeLocation: { '@type': 'Place', name: siteConfig.profile.location },
       url: origin,
       sameAs,

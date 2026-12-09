@@ -124,10 +124,50 @@ export default function SiteHeader({
       </div>
 
       <div
-        className="prose prose-sm dark:prose-invert lg:prose-lg prose-p:m-0 mx-auto max-w-none prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-headings:font-cal prose-p:text-foreground text-foreground"
+        className="prose prose-sm dark:prose-invert lg:prose-lg prose-p:m-0 [&_p+p]:mt-2 max-w-none prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-headings:font-cal prose-p:text-foreground text-foreground"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted local config content
         dangerouslySetInnerHTML={{ __html: profile.bioHtml }}
       />
+
+      {profile.pillars.length > 0 && (
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {profile.pillars.map((pillar) => (
+            <li
+              key={pillar.title}
+              className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-4 shadow-sm"
+            >
+              <span className="font-cal text-foreground text-lg leading-snug">
+                {pillar.title}
+              </span>
+              <span className="text-muted-foreground text-sm leading-relaxed">
+                {pillar.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {profile.credentials.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted-foreground">
+            <T>Certifications</T>
+          </span>
+          {profile.credentials.map((credential) => (
+            <span
+              key={credential.name}
+              title={`${credential.fullName} (${credential.issuer})`}
+              className="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-background/80 px-3 text-foreground"
+            >
+              {credential.name}
+              {credential.inProgress && (
+                <span className="text-muted-foreground">
+                  · <T>in progress</T>
+                </span>
+              )}
+            </span>
+          ))}
+        </div>
+      )}
 
       {(profile.handle || profile.role || profile.location) && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-sm">

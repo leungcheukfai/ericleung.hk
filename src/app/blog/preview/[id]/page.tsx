@@ -1,5 +1,5 @@
 import ArticleView from '@/components/site/article-view';
-import { getPreview } from '@/lib/rankowl';
+import { getPostPreview } from '@/lib/blog';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -14,7 +14,7 @@ export default async function PreviewPage({
   params,
 }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const preview = await getPreview(id);
+  const preview = await getPostPreview(id);
   if (!preview) {
     notFound();
   }
@@ -24,7 +24,7 @@ export default async function PreviewPage({
         Preview · not published ({preview.status}). Only people with this link
         can see it.
       </p>
-      <ArticleView article={preview.article} />
+      <ArticleView article={preview.post} lang={preview.post.lang} />
     </>
   );
 }

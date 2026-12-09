@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { RANKOWL_TAG } from '@/lib/rankowl';
+import { BLOG_CACHE_TAG } from '@/lib/blog';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
 /**
@@ -21,10 +21,14 @@ export async function POST(request: Request) {
   }
   const payload = JSON.parse(body) as { article?: { slug?: string } };
   // Readers should see the new article now, not a stale page while it refreshes.
-  revalidateTag(RANKOWL_TAG, { expire: 0 });
-  revalidatePath('/blog');
-  if (payload.article?.slug) {
-    revalidatePath(`/blog/${payload.article.slug}`);
+  revalidateTag(BLOG_CACHE_TAG, { expire: 0 });
+  // The slug alone does not say which language, so refresh it under both blogs.
+  for (const prefix of ['', '/zh']) {
+    revalidatePath(`${prefix}/blog`);
+    revalidatePath(`${prefix}/feed.xml`);
+    if (payload.article?.slug) {
+      revalidatePath(`${prefix}/blog/${payload.article.slug}`);
+    }
   }
   revalidatePath('/sitemap.xml');
   return Response.json({ ok: true });
