@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/blog/preview/'],
+        disallow: ['/admin/', '/api/'],
       },
       {
         userAgent: [
@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
           'Google-Extended',
         ],
         allow: '/',
-        disallow: ['/admin/', '/api/', '/blog/preview/'],
+        disallow: ['/admin/', '/api/'],
       },
     ],
     sitemap: `${getSiteOrigin()}/sitemap.xml`,

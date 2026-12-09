@@ -8,7 +8,7 @@ export const HREFLANG = {
   zh: 'zh-Hant-HK',
 } as const satisfies Record<BlogLang, string>;
 
-/** The blog's own words in each language; the posts themselves come from RankOwl. */
+/** The blog's own words in each language; the posts themselves come from the Desk. */
 export const BLOG_TEXT = {
   en: {
     path: '/blog',
