@@ -2,6 +2,8 @@
  * Articles written in RankOwl (https://rankowl.ericleung.hk), read from its API with this
  * site's key. Cached under the `rankowl` tag: the webhook at /api/rankowl refreshes it the
  * moment an article publishes, and the 10-minute revalidate is the fallback.
+ *
+ * Only src/lib/blog.ts reads this file: the rest of the site sees blog posts, not RankOwl.
  */
 
 export type RankOwlArticle = {
@@ -22,11 +24,19 @@ export type RankOwlArticle = {
   } | null;
   publishedAt: string | null;
   updatedAt: string;
+  /** Per-article language ("zh-HK" or "en"), if RankOwl sends one. */
+  language?: string | null;
+  /** Slug of the same post in the other language, if RankOwl sends one. */
+  translationSlug?: string | null;
 };
+
+/** The site's settings as the API returns them beside its articles. */
+export type RankOwlSite = { domain?: string; language?: string | null };
 
 export const RANKOWL_TAG = 'rankowl';
 
 const TRAILING_SLASH = /\/$/;
+const ARTICLE_ID = /^[0-9a-f-]{36}$/i;
 
 function config() {
   const base = process.env.RANKOWL_API_URL?.replace(TRAILING_SLASH, '');
@@ -54,16 +64,24 @@ async function get<T>(path: string): Promise<T | null> {
   }
 }
 
-export async function listArticles(): Promise<RankOwlArticle[]> {
-  const all: RankOwlArticle[] = [];
+/** Every published article, newest first, each with its site's settings. */
+export async function listArticles(): Promise<
+  Array<{ site: RankOwlSite | undefined; article: RankOwlArticle }>
+> {
+  const all: Array<{ site: RankOwlSite | undefined; article: RankOwlArticle }> =
+    [];
   for (let page = 1; page <= 10; page += 1) {
-    const result = await get<{ articles: RankOwlArticle[]; total: number }>(
-      `/api/v1/articles?page=${page}&per_page=100`
-    );
+    const result = await get<{
+      site?: RankOwlSite;
+      articles: RankOwlArticle[];
+      total: number;
+    }>(`/api/v1/articles?page=${page}&per_page=100`);
     if (!result) {
       break;
     }
-    all.push(...result.articles);
+    for (const article of result.articles) {
+      all.push({ site: result.site, article });
+    }
     if (all.length >= result.total || result.articles.length === 0) {
       break;
     }
@@ -71,19 +89,12 @@ export async function listArticles(): Promise<RankOwlArticle[]> {
   return all;
 }
 
-export async function getArticle(slug: string): Promise<RankOwlArticle | null> {
-  const result = await get<{ article: RankOwlArticle }>(
-    `/api/v1/articles/${encodeURIComponent(slug)}`
-  );
-  return result?.article ?? null;
-}
-
 /** An unpublished article for the private preview page. Never cached: it changes while you edit. */
 export async function getPreview(
   id: string
 ): Promise<{ status: string; article: RankOwlArticle } | null> {
   const settings = config();
-  if (!settings || !/^[0-9a-f-]{36}$/i.test(id)) {
+  if (!(settings && ARTICLE_ID.test(id))) {
     return null;
   }
   try {

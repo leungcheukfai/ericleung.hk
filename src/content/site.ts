@@ -187,6 +187,15 @@ type SiteConfig = {
     avatar?: string;
     bioHtml: string;
     knowsAbout: string[];
+    /** What he writes and works on: shown under the bio. */
+    pillars: Array<{ title: string; text: string }>;
+    /** Certifications, held or in progress, shown under the pillars and given to search engines. */
+    credentials: Array<{
+      name: string;
+      fullName: string;
+      issuer: string;
+      inProgress?: boolean;
+    }>;
     actions: Array<{
       label: string;
       href: string;
@@ -208,20 +217,24 @@ type SiteConfig = {
 export const siteConfig: SiteConfig = {
   domain: 'ericleung.hk',
   title: 'Eric Leung',
-  metaTitle: 'Eric Leung — AI Builder in Hong Kong',
+  metaTitle: 'Eric Leung — AI Product Manager in Hong Kong',
   description:
-    'Eric Leung is a Hong Kong-based AI builder. He runs OwlEval, AI cybersecurity news for defenders, and founded Unwire Launch.',
+    'Eric Leung is an AI product manager in Hong Kong who takes products from idea to launch, with security built in from day one.',
   keywords: [
     'Eric Leung',
     'Eric Leung Hong Kong',
     '梁焯輝',
     'Eric Leung 梁焯輝',
-    'AI builder',
-    'OwlEval',
-    'Unwire Launch',
+    'AI product manager',
+    'AI product manager Hong Kong',
+    'product manager Hong Kong',
+    'zero to one',
+    'secure AI',
     'AI security',
-    'smart home innovation',
-    'go-to-market strategy',
+    'AI governance',
+    'CISM',
+    'AIGP',
+    'OwlEval',
   ],
   theme: {
     preset: 'sunset',
@@ -232,18 +245,56 @@ export const siteConfig: SiteConfig = {
     name: 'Eric Leung',
     chineseName: '梁焯輝',
     handle: '@ericleung.hk',
-    role: 'Builder on the internet',
+    role: 'AI product manager',
     location: 'Hong Kong',
     avatar: '/ericleung.webp',
     bioHtml:
-      '<p>I’m a Hong Kong-based builder exploring emerging technologies, with a particular interest in AI and smart home innovation. I draw inspiration from Buddhist wisdom and hope to travel to space one day.</p>',
+      '<p>I’m an AI product manager in Hong Kong. I take products from idea to launch, with security built in from day one.</p><p>Outside work I practise Buddhism, follow health tech, tinker with smart home and ESP32 projects, and keep a long list of podcasts and books.</p>',
     knowsAbout: [
-      'Artificial intelligence',
-      'AI security',
-      'Emerging technology',
-      'Smart home',
-      'Go-to-market strategy',
+      'AI product management',
+      'Zero-to-one product development',
       'Product launches',
+      'AI security',
+      'AI governance',
+      'Information security management',
+      'Smart home',
+    ],
+    pillars: [
+      {
+        title: 'Zero to one',
+        text: 'Taking an idea or a requirement to a launched product: deciding what is worth building, shaping the plan, and running the launch.',
+      },
+      {
+        title: 'Secure AI by design',
+        text: 'Asking the security questions before an AI feature ships: abuse cases, data leaks, prompt injection, and agents acting without approval.',
+      },
+      {
+        title: 'Leading the work',
+        text: 'Setting priorities, saying no, and working with engineers and AI agents to get the product out the door.',
+      },
+    ],
+    credentials: [
+      {
+        name: 'CISM',
+        fullName: 'Certified Information Security Manager',
+        issuer: 'ISACA',
+      },
+      {
+        name: 'AWS Certified',
+        fullName: 'AWS Certification',
+        issuer: 'Amazon Web Services',
+      },
+      {
+        name: 'Salesforce Certified',
+        fullName: 'Salesforce Certification',
+        issuer: 'Salesforce',
+      },
+      {
+        name: 'AIGP',
+        fullName: 'Artificial Intelligence Governance Professional',
+        issuer: 'IAPP',
+        inProgress: true,
+      },
     ],
     actions: [
       { label: 'Blog', href: '/blog' },
@@ -372,7 +423,7 @@ export const siteConfig: SiteConfig = {
       type: 'email-collect',
       size: { sm: '4x2', md: '4x2' },
       heading: 'Stay in the loop',
-      description: 'Subscribe for the latest tech news.',
+      description: 'Get new posts by email.',
       buttonText: 'Subscribe',
     },
     {

@@ -20,7 +20,22 @@ export function GET() {
         answer: 'Eric Leung is based in Hong Kong.',
       },
       {
-        question: 'What is Eric Leung working on?',
+        question: 'What does Eric Leung write about?',
+        answer: siteConfig.profile.pillars
+          .map((pillar) => `${pillar.title}: ${pillar.text}`)
+          .join(' '),
+      },
+      {
+        question: 'What certifications does Eric Leung hold?',
+        answer: siteConfig.profile.credentials
+          .map(
+            (credential) =>
+              `${credential.fullName} (${credential.name}, ${credential.issuer})${credential.inProgress ? ', in progress' : ''}`
+          )
+          .join('; '),
+      },
+      {
+        question: 'What are Eric Leung’s side projects?',
         answer: `${siteConfig.projects
           .map(
             (project) =>

@@ -6,21 +6,35 @@ import { type SiteCard, siteConfig } from '@/content/site';
  */
 
 export const zhTitle = '梁焯輝 Eric Leung';
-export const zhMetaTitle = '梁焯輝 Eric Leung｜香港獨立開發者';
+export const zhMetaTitle = '梁焯輝 Eric Leung｜香港 AI 產品經理';
 export const zhDescription =
-  '梁焯輝（Eric Leung），香港獨立開發者，營運 AI 安全資訊平台 OwlEval，並創辦了 Unwire Launch。';
+  '梁焯輝（Eric Leung），香港 AI 產品經理，把產品由構思帶到上線，由第一天起就把安全設計在內。';
 
 export const zhProfile: typeof siteConfig.profile = {
   ...siteConfig.profile,
   name: '梁焯輝',
   chineseName: 'Eric Leung',
-  role: '獨立開發者',
+  role: 'AI 產品經理',
   location: '香港',
   bioHtml:
-    '<p>我是香港的獨立開發者，喜歡探索新興科技，特別是 AI 和智能家居。佛學帶給我很多啟發；我的夢想是有一天到太空旅行。</p>',
+    '<p>我是香港的 AI 產品經理，把產品由構思帶到上線，由第一天起就把安全設計在內。</p><p>工作以外，我修習佛學，留意健康科技，喜歡動手玩智能家居和 ESP32，也常聽播客、看書。</p>',
+  pillars: [
+    {
+      title: '從零到一',
+      text: '把一個構思或需求變成上線的產品：判斷值不值得做、整理成計劃，再帶領推出。',
+    },
+    {
+      title: '安全的 AI 設計',
+      text: 'AI 功能推出之前，先問安全問題：會被怎樣濫用、資料會否外洩、提示注入，以及未經批准就自行行動的 AI 代理。',
+    },
+    {
+      title: '帶領團隊',
+      text: '排優先次序、懂得說不，與工程師和 AI 代理一起把產品推出。',
+    },
+  ],
   actions: [
     { label: 'English', href: '/' },
-    { label: '網誌', href: '/blog' },
+    { label: '網誌', href: '/zh/blog' },
   ],
 };
 
@@ -38,12 +52,12 @@ const CARD_TEXT: Record<
   }
 > = {
   'unwire-launch-project': { description: '讓亞洲看見你的產品。' },
-  'owleval-project': { description: '為網絡安全人員而設的 AI 安全資訊。' },
+  'owleval-project': { description: '為防守方而設的 AI 網絡安全資訊。' },
   'hong-kong-map': { label: '香港' },
   'book-a-time': { title: '預約時間', description: '預約 30 分鐘，和我聊聊' },
   newsletter: {
     heading: '訂閱更新',
-    description: '訂閱最新科技資訊。',
+    description: '有新文章時以電郵通知你。',
     buttonText: '訂閱',
   },
   'weekly-podcasts': {
@@ -64,7 +78,7 @@ const CARD_TEXT: Record<
 /** Project links matched by address, so cards re-created in /admin under new ids still translate. */
 const LINK_TEXT: Record<string, { description: string }> = {
   'https://launch.unwire.hk': { description: '讓亞洲看見你的產品。' },
-  'https://owleval.com': { description: '為網絡安全人員而設的 AI 安全資訊。' },
+  'https://owleval.com': { description: '為防守方而設的 AI 網絡安全資訊。' },
 };
 
 export function zhCards(cards: SiteCard[]): SiteCard[] {

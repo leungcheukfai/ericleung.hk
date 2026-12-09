@@ -30,6 +30,7 @@ ${siteConfig.profile.name}${chineseName ? `, whose Chinese name is ${chineseName
 - [Homepage](${origin}/): biography, projects, interests, social profiles, and ways to connect with ${siteConfig.profile.name}.
 - [中文主頁](${origin}/zh): the same profile in Traditional Chinese.
 - [Blog](${origin}/blog): articles by ${siteConfig.profile.name}.
+- [中文網誌](${origin}/zh/blog): articles in Cantonese.
 
 ## Projects
 ${projects}
@@ -40,10 +41,11 @@ ${profiles}
 ## Machine-readable
 - [Summary](${origin}/ai/summary.json): name, role, location, and topics as JSON.
 - [FAQ](${origin}/ai/faq.json): common questions about ${siteConfig.profile.name}.
-- [RSS feed](${origin}/feed.xml): site updates.
+- [RSS feed](${origin}/feed.xml): new blog posts.
+- [中文 RSS](${origin}/zh/feed.xml): new Cantonese blog posts.
 
 ## Topics
-${siteConfig.profile.knowsAbout.join(', ')}, Hong Kong, Buddhist wisdom, space, books, and podcasts.
+${siteConfig.profile.knowsAbout.join(', ')}, Hong Kong, Buddhism, health tech, books, and podcasts.
 
 ## Canonical source
 ${origin}/

@@ -1,19 +1,29 @@
 import { formatDate } from '@/components/site/article-card';
 import { siteConfig } from '@/content/site';
-import type { RankOwlArticle } from '@/lib/rankowl';
+import { zhProfile } from '@/content/site-zh';
+import type { BlogLang, BlogPost } from '@/lib/blog';
 import Image from 'next/image';
 import Link from 'next/link';
 
-/** One article as the blog shows it; shared by the live page and the private preview. */
-export default function ArticleView({ article }: { article: RankOwlArticle }) {
-  const { profile } = siteConfig;
+/** One article as the blog shows it; shared by the live pages and the private preview. */
+export default function ArticleView({
+  article,
+  lang = 'en',
+  translation,
+}: {
+  article: BlogPost;
+  lang?: BlogLang;
+  /** The same post in the other language, when it is published. */
+  translation?: { href: string; label: string; lang: string };
+}) {
+  const profile = lang === 'zh' ? zhProfile : siteConfig.profile;
   return (
     <article className="flex animate-fade-in flex-col gap-6">
       <header className="flex flex-col gap-4">
         <h1 className="font-cal text-4xl text-foreground leading-tight md:text-5xl">
           {article.title}
         </h1>
-        <div className="flex items-center gap-3 text-muted-foreground text-sm">
+        <div className="flex flex-wrap items-center gap-3 text-muted-foreground text-sm">
           {profile.avatar ? (
             <Image
               src={profile.avatar}
@@ -26,29 +36,40 @@ export default function ArticleView({ article }: { article: RankOwlArticle }) {
           ) : null}
           <span>
             <Link
-              href="/"
+              href={lang === 'zh' ? '/zh' : '/'}
               className="font-medium text-foreground hover:underline"
             >
               {profile.name}
             </Link>
+            {profile.role ? ` · ${profile.role}` : null}
             {article.publishedAt ? (
               <>
                 {' · '}
                 <time dateTime={article.publishedAt}>
-                  {formatDate(article.publishedAt, 'long')}
+                  {formatDate(article.publishedAt, 'long', lang)}
                 </time>
               </>
             ) : null}
           </span>
+          {translation ? (
+            <Link
+              href={translation.href}
+              hrefLang={translation.lang}
+              lang={translation.lang}
+              className="ml-auto inline-flex h-8 items-center rounded-full border border-border bg-background/80 px-3 text-foreground transition-all hover:border-primary"
+            >
+              {translation.label}
+            </Link>
+          ) : null}
         </div>
       </header>
-      {article.headerImage ? (
+      {article.cover ? (
         // biome-ignore lint/nursery/noImgElement: remote images from RankOwl's blob store
         <img
-          src={article.headerImage.url}
-          alt={article.headerImage.alt}
-          width={article.headerImage.width ?? 1536}
-          height={article.headerImage.height ?? 1024}
+          src={article.cover.url}
+          alt={article.cover.alt}
+          width={article.cover.width ?? 1536}
+          height={article.cover.height ?? 1024}
           className="h-auto w-full rounded-2xl border border-border shadow-sm"
         />
       ) : null}

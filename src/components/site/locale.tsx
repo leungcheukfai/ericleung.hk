@@ -30,6 +30,8 @@ const ZH: Record<string, string> = {
   picks: '項推介',
   Share: '分享',
   Copied: '已複製',
+  Certifications: '專業認證',
+  'in progress': '進修中',
   'Privacy Policy': '私隱政策',
   'Terms of Service': '使用條款',
 };
