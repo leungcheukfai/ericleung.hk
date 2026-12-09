@@ -33,8 +33,9 @@ export const env = createEnv({
     VERCEL_PROJECT_ID: z.string().min(1).optional(),
     VERCEL_TEAM_ID: z.string().min(1).optional(),
     VERCEL_TOKEN: z.string().min(1).optional(),
-    /** RankOwl blog: API origin (https://rankowl.ericleung.hk) and this site's key. */
-    RANKOWL_API_URL: z.string().url().optional(),
+    /** Blog: the Desk's origin, whose public API serves the published articles. */
+    DESK_BLOG_API_URL: z.string().url().optional(),
+    /** Blog: secret the Desk signs its publish webhook with (kept from RankOwl). */
     RANKOWL_SITE_KEY: z.string().min(1).optional(),
   },
   client: {
@@ -73,7 +74,7 @@ export const env = createEnv({
     VERCEL_PROJECT_ID: process.env.VERCEL_PROJECT_ID,
     VERCEL_TEAM_ID: process.env.VERCEL_TEAM_ID,
     VERCEL_TOKEN: process.env.VERCEL_TOKEN,
-    RANKOWL_API_URL: process.env.RANKOWL_API_URL,
+    DESK_BLOG_API_URL: process.env.DESK_BLOG_API_URL,
     RANKOWL_SITE_KEY: process.env.RANKOWL_SITE_KEY,
   },
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,

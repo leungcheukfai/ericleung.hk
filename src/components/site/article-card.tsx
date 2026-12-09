@@ -21,7 +21,7 @@ export default function ArticleCard({ article }: { article: BlogPost }) {
       className="group hover:-translate-y-0.5 flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-200 hover:border-border/80 hover:shadow-md"
     >
       {article.cover ? (
-        // biome-ignore lint/nursery/noImgElement: remote images from RankOwl's blob store
+        // biome-ignore lint/nursery/noImgElement: remote cover images from the Desk
         <img
           src={article.cover.url}
           alt={article.cover.alt}

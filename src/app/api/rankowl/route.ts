@@ -1,10 +1,11 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
 import { BLOG_CACHE_TAG } from '@/lib/blog';
+import { hasValidSignature } from '@/lib/webhook-signature';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
 /**
- * RankOwl's webhook: called on every publish and update with the article, signed
- * `X-RankOwl-Signature: sha256=<HMAC of the body with the site key>`. Refreshes the blog at once.
+ * The blog's publish webhook: the Desk calls it on every publish and unpublish, signed with
+ * `X-Desk-Signature` (and `X-RankOwl-Signature`, so the path and key carry over from RankOwl).
+ * Refreshes the blog at once.
  */
 export async function POST(request: Request) {
   const key = process.env.RANKOWL_SITE_KEY;
@@ -12,17 +13,13 @@ export async function POST(request: Request) {
     return Response.json({ error: 'not configured' }, { status: 503 });
   }
   const body = await request.text();
-  const expected = Buffer.from(
-    `sha256=${createHmac('sha256', key).update(body).digest('hex')}`
-  );
-  const given = Buffer.from(request.headers.get('x-rankowl-signature') ?? '');
-  if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
+  if (!hasValidSignature(request.headers, body, key)) {
     return Response.json({ error: 'bad signature' }, { status: 401 });
   }
   const payload = JSON.parse(body) as { article?: { slug?: string } };
-  // Readers should see the new article now, not a stale page while it refreshes.
+  // Readers should see the change now, not a stale page while it refreshes.
   revalidateTag(BLOG_CACHE_TAG, { expire: 0 });
-  // The slug alone does not say which language, so refresh it under both blogs.
+  // A post can move between blogs, so refresh the slug under both.
   for (const prefix of ['', '/zh']) {
     revalidatePath(`${prefix}/blog`);
     revalidatePath(`${prefix}/feed.xml`);
