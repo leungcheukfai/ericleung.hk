@@ -29,6 +29,7 @@ import type {
   SiteWeatherCard,
   SiteYouTubeChannelsCard,
 } from '@/content/site';
+import { trackEvent } from '@/lib/gtag';
 import { cn } from '@/lib/utils';
 import type { BookMetadata } from '@/server/book-metadata';
 import type { MusicMetadata } from '@/server/music-metadata';
@@ -113,6 +114,12 @@ const MAP_ROAD_DECORATIONS = [
 ] as const;
 
 function trackCardClick(cardId: string, href: string) {
+  const platform = getPlatformKey(href) ?? 'website';
+  trackEvent('card_click', { card_id: cardId, link_url: href, platform });
+  if (platform === 'email') {
+    trackEvent('generate_lead', { method: 'email', card_id: cardId });
+  }
+
   const payload = JSON.stringify({ cardId, href });
   if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
     navigator.sendBeacon(
@@ -1174,6 +1181,7 @@ function SubscribeCard({ card }: { card: SiteEmailCollectCard }) {
       return;
     }
 
+    trackEvent('sign_up', { method: 'newsletter' });
     setSubmitted(true);
     setEmail('');
   }

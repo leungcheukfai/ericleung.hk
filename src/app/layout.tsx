@@ -5,6 +5,7 @@ import {
   twitterMetadata,
 } from '@/app/shared-metadata';
 import Background from '@/components/background';
+import GoogleAnalytics from '@/components/google-analytics';
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata, Viewport } from 'next';
 import LocalFont from 'next/font/local';
@@ -54,6 +55,7 @@ export default function RootLayout({
         <Background />
         {children}
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );
